@@ -29,7 +29,8 @@ export const WEDDING = {
  * Google Apps Script Web App URL (Deploy → New deployment → Web app → copy the /exec URL).
  * Leave empty until the script is deployed; the forms will show a notice instead of submitting.
  */
-export const SCRIPT_URL = "";
+export const SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbzp0s4qXS1dP0lTM9fIQoXwulZrXsWszQY2qpCjsVr37dgNV2Q7nQvKq6clzFUUIMZwtQ/exec";
 
 /* ------------------------------------------------------------------ */
 /* Guest prefixes                                                      */
