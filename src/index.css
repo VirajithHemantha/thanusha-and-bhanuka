@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", serif;
+  --font-serif: "Cormorant Garamond", "Abhaya Libre", serif;
   --font-script: "Great Vibes", cursive;
   --font-sans: "Inter", sans-serif;
-  --font-cinzel: "Cinzel", serif;
-  --font-montserrat: "Montserrat", sans-serif;
-  --font-playball: "Playball", cursive;
+  --font-cinzel: "Cinzel", "Abhaya Libre", serif;
+  --font-montserrat: "Montserrat", "Noto Sans Sinhala", sans-serif;
+  --font-playball: "Playball", "Abhaya Libre", cursive;
 
   --color-sage: #8dbda0;
   --color-paper: #FFFFFF;
@@ -252,4 +252,37 @@ html, body {
   background: var(--color-sage);
   opacity: 0.3;
   border-radius: 10px;
+}
+/* ------------------------------------------------------------------ */
+/* Sinhala mode                                                        */
+/* Latin fonts don't include Sinhala, so each stack falls back to     */
+/* Abhaya Libre / Noto Sans Sinhala for Sinhala letters only.         */
+/* ------------------------------------------------------------------ */
+
+/* Wide letter-spacing breaks Sinhala letter combinations. */
+.lang-si [class*="tracking-"] {
+  letter-spacing: 0.02em !important;
+}
+
+/* The tiny uppercase labels are too small for Sinhala script. */
+.lang-si :is(.text-\[5px\], .text-\[6px\], .sm\:text-\[6px\], .text-\[7px\], .text-\[8px\], .md\:text-\[8px\]) {
+  font-size: 11px !important;
+}
+.lang-si :is(.text-\[9px\], .text-\[10px\], .text-\[11px\], .md\:text-\[9px\], .md\:text-\[10px\], .md\:text-\[11px\], .md\:text-\[12px\]) {
+  font-size: 13px !important;
+}
+
+/* Long Sinhala headings get a size that fits on one or two lines. */
+.lang-si .si-heading {
+  font-size: clamp(2.2rem, 8vw, 4rem) !important;
+  line-height: 1.35 !important;
+}
+
+/* Sinhala marks sit above and below the line – give them room. */
+.lang-si :is(h1, h2, h3, h4) {
+  line-height: 1.4;
+}
+
+.lang-toggle-label {
+  font-family: "Noto Sans Sinhala", "Montserrat", sans-serif;
 }

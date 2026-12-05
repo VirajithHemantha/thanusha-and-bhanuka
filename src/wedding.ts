@@ -129,7 +129,13 @@ function toPrefixKey(value: string | null): PrefixKey {
  *   /Sanjaya             → "Sanjaya"
  *   /?p=Mr.&n=Sanjaya    → "Mr. Sanjaya" (older link format, still supported)
  */
-export function getGuestFromLocation(loc: Location = window.location): string {
+export function getGuestFromLocation(loc: Location | URL = window.location): string {
+  const { prefix, name } = getGuestPartsFromLocation(loc);
+  return buildDisplayName(prefix, name);
+}
+
+/** Same as getGuestFromLocation, but returns the prefix and cleaned name separately. */
+export function getGuestPartsFromLocation(loc: Location | URL = window.location): { prefix: PrefixKey; name: string } {
   const params = new URLSearchParams(loc.search);
 
   let rawName = params.get("n") || "";
@@ -144,5 +150,5 @@ export function getGuestFromLocation(loc: Location = window.location): string {
     }
   }
 
-  return buildDisplayName(toPrefixKey(params.get("p")), rawName);
+  return { prefix: toPrefixKey(params.get("p")), name: cleanGuestName(rawName) };
 }
