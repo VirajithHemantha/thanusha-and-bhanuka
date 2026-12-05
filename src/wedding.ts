@@ -23,6 +23,7 @@ export const WEDDING = {
   venueName: "The Pharo",
   venueAddressLines: ["Kandy Road,", "Nittambuwa, Sri Lanka."],
   venueMapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Pharo+Kandy+Road+Nittambuwa",
+  venueMapEmbedUrl: "https://maps.google.com/maps?q=The+Pharo+Kandy+Road+Nittambuwa&z=15&output=embed",
 };
 
 /**

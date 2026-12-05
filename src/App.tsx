@@ -817,21 +817,27 @@ export default function WeddingInvitation() {
                   >
                     <div className="absolute inset-0 border border-gold-200 rounded-t-full rounded-b-[1.5rem] pointer-events-none z-10" />
 
-                    {/* The Hotel Image */}
-                    <div className="absolute inset-0 w-full h-full scale-[1.2] group-hover:scale-[1.15] transition-transform duration-[2s]">
-                      <img
-                        src="/images (3).jpg"
-                        className="w-full h-full object-cover hover:scale-105 transition-all duration-1000"
-                        alt={WEDDING.venueName}
-                      />
-                    </div>
+                    {/* Venue Map */}
+                    <iframe
+                      src={WEDDING.venueMapEmbedUrl}
+                      title={`Map to ${WEDDING.venueName}`}
+                      className="absolute inset-0 w-full h-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
 
                     {/* Elegant fade overlay at bottom */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/80 to-transparent h-32 pointer-events-none z-10 flex items-end justify-center pb-6">
-                      <p className="text-[8px] uppercase tracking-widest text-stone-500 font-bold bg-white/90 px-5 py-2 rounded-full shadow-sm backdrop-blur-md inline-flex items-center gap-2">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/80 to-transparent h-24 pointer-events-none z-10 flex items-end justify-center pb-5">
+                      <a
+                        href={WEDDING.venueMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pointer-events-auto text-[8px] uppercase tracking-widest text-stone-500 font-bold bg-white/90 px-5 py-2 rounded-full shadow-sm backdrop-blur-md inline-flex items-center gap-2 hover:text-theme-700 transition-colors"
+                      >
                         <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                         View on Map
-                      </p>
+                      </a>
                     </div>
                   </motion.div>
                 </div>
